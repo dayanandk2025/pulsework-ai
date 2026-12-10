@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../api";
 import { Link, useNavigate } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -14,7 +14,7 @@ const schema = z.object({
   password: z.string().min(8, "Password must be at least 8 characters."),
 });
 
-const API_URL = "http://localhost:3000/api/auth/register";
+const API_URL = "/api/auth/register";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -29,7 +29,7 @@ const Register = () => {
 
   const onSubmit = async (formData) => {
     try {
-      await axios.post(API_URL, formData);
+      await api.post(API_URL, formData);
       navigate("/login");
     } catch (requestError) {
       setError("root", {

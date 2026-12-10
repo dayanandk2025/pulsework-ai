@@ -1,6 +1,7 @@
 import { io } from "socket.io-client";
+import { socketUrl } from "./config";
 
-const socket = io("http://localhost:3000", { autoConnect: false });
+const socket = io(socketUrl, { autoConnect: false });
 
 export const setSocketToken = (token) => {
   socket.auth = { token };

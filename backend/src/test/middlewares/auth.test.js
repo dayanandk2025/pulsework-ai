@@ -51,9 +51,16 @@ describe("Testing Authentication requirement middleware",()=>{
         req = {
         headers: {authorization:`Bearer ${token}`}
         };
+        res.status.mockClear();
+        res.json.mockClear();
+        next.mockClear();
         requireAuth(req,res,next)
         expect(req.user.userId).toBe("user-id");
         expect(req.user.role).toBe("member");
-        expect(next).toHaveBeenCalled();
+        expect(next).toHaveBeenCalledTimes(1);
+        expect(res.status).not.toHaveBeenCalled();
+        expect(res.json).not.toHaveBeenCalled();
     })
+
+
 })

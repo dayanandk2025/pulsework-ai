@@ -18,9 +18,12 @@ import morgan from "morgan";
 
 const app=express();
 const server = http.createServer(app)
+const port = Number(process.env.PORT) || 3000;
+const host = process.env.HOST || "0.0.0.0";
+const corsOrigin = process.env.CORS_ORIGIN || "http://localhost:5173";
 
 const io = new Server(server, {
-    cors: { origin: "http://localhost:5173" }
+    cors: { origin: corsOrigin }
 })
 const workspaceHandler = createWorkspaceHandler(io)
 app.set("io", io)
@@ -74,8 +77,8 @@ app.get("/",(req,res)=>{
 
 mongoose.connect(process.env.MONGO_URL).then(()=>{
     logger.info("MongoDB connected");
-    server.listen(3000,()=>{
-        logger.info("API running at http://localhost:3000");
+    server.listen(port, host, ()=>{
+        logger.info(`API running at http://${host}:${port}`);
     });
 }).catch((error)=>{
     logger.error("Could not start the application", { error: error.message });

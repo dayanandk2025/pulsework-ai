@@ -1,5 +1,5 @@
 
-import axios from "axios";
+import api from "../api";
 import { Link, useNavigate } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -18,7 +18,7 @@ const schema = z.object({
     .min(1, "Password is required."),
 });
 
-const API_URL = "http://localhost:3000/api/auth/login";
+const API_URL = "/api/auth/login";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -38,7 +38,7 @@ const Login = () => {
 
   const onSubmit = async (formData) => {
     try {
-      const { data } = await axios.post(API_URL, formData);
+      const { data } = await api.post(API_URL, formData);
 
       // Check whether backend returned the required data
       if (!data.token || !data.user) {
