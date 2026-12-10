@@ -75,7 +75,38 @@ app.get("/",(req,res)=>{
 // })
 
 
-mongoose.connect(process.env.MONGO_URL).then(()=>{
+const mongoUrl = process.env.MONGO_URI || process.env.MONGO_URL;
+
+if (!mongoUrl) {
+    logger.error("Missing MongoDB connection string. Set MONGO_URI or MONGO_URL.");
+    process.exit(1);
+}
+
+// Keep older local .env files working when an Atlas password contains a raw '@'.
+// New values should still be URL-encoded before being put in the connection URI.
+const normalizeMongoUrl = (url) => {
+    const schemeEnd = url.indexOf("://");
+    if (schemeEnd < 0) return url;
+
+    const rest = url.slice(schemeEnd + 3);
+    const pathStart = rest.search(/[/?#]/);
+    const authority = pathStart < 0 ? rest : rest.slice(0, pathStart);
+    const lastAt = authority.lastIndexOf("@");
+    const userInfo = authority.slice(0, lastAt);
+    const separator = userInfo.indexOf(":");
+
+    if (lastAt > 0 && separator > 0 && userInfo.includes("@")) {
+        const user = userInfo.slice(0, separator);
+        const password = userInfo.slice(separator + 1).replaceAll("@", "%40");
+        const host = authority.slice(lastAt + 1);
+        const normalizedAuthority = `${user}:${password}@${host}`;
+        return url.replace(authority, normalizedAuthority);
+    }
+
+    return url;
+};
+
+mongoose.connect(normalizeMongoUrl(mongoUrl)).then(()=>{
     logger.info("MongoDB connected");
     server.listen(port, host, ()=>{
         logger.info(`API running at http://${host}:${port}`);
