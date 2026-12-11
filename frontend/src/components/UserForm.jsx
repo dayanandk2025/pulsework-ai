@@ -35,19 +35,19 @@ const UserForm = ({ user, onSubmit, onCancel }) => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="mb-8 rounded-xl border border-blue-700 border-t-4 border-t-yellow-500 bg-white p-5 shadow-sm"
+      className="mb-8 rounded-xl border border-emerald-700 border-t-4 border-t-emerald-500 bg-white p-5 shadow-sm"
     >
-      <h2 className="mb-4 text-lg font-semibold text-zinc-900">
-        {user ? "Edit user" : "Add a user"}
+      <h2 className="mb-4 text-lg font-semibold text-[#14532d]">
+        {user ? "Edit member" : "Add a member"}
       </h2>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm font-medium text-zinc-700">
-          Username
+        <label className="block text-sm font-medium text-[#166534]">
+          Member name
           <input
             {...register("username")}
             aria-invalid={Boolean(errors.username)}
-            className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="mt-1 w-full rounded-lg border border-[#86b89a] px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
           />
           {errors.username && (
             <span role="alert" className="mt-1 block text-sm text-red-700">
@@ -56,13 +56,13 @@ const UserForm = ({ user, onSubmit, onCancel }) => {
           )}
         </label>
 
-        <label className="block text-sm font-medium text-zinc-700">
+        <label className="block text-sm font-medium text-[#166534]">
           Email
           <input
             type="email"
             {...register("email")}
             aria-invalid={Boolean(errors.email)}
-            className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="mt-1 w-full rounded-lg border border-[#86b89a] px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
           />
           {errors.email && (
             <span role="alert" className="mt-1 block text-sm text-red-700">
@@ -71,13 +71,13 @@ const UserForm = ({ user, onSubmit, onCancel }) => {
           )}
         </label>
 
-        <label className="block text-sm font-medium text-zinc-700 sm:col-span-2">
+        <label className="block text-sm font-medium text-[#166534] sm:col-span-2">
           Phone number
           <input
             type="tel"
             {...register("phonenumber")}
             aria-invalid={Boolean(errors.phonenumber)}
-            className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="mt-1 w-full rounded-lg border border-[#86b89a] px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
           />
           {errors.phonenumber && (
             <span role="alert" className="mt-1 block text-sm text-red-700">
@@ -91,15 +91,15 @@ const UserForm = ({ user, onSubmit, onCancel }) => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-lg bg-black px-4 py-2 text-sm font-medium text-yellow-300 hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-lg bg-[#14532d] px-4 py-2 text-sm font-medium text-white hover:bg-[#0f3f22] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isSubmitting ? "Saving..." : user ? "Save changes" : "Add user"}
+          {isSubmitting ? "Saving..." : user ? "Save changes" : "Add member"}
         </button>
 
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+          className="rounded-lg border border-[#86b89a] px-4 py-2 text-sm font-medium text-[#166534] hover:bg-[#f0fdf4]"
         >
           Cancel
         </button>

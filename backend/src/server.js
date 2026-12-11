@@ -52,7 +52,7 @@ app.use((req,res,next)=>{
 
 app.get("/api/health",(req,res)=>{
     res.json({
-        application:"PulseWorks AI",
+        application:"TaskNest AI",
         status:"running"
     });
 });
@@ -66,7 +66,7 @@ app.use("/api/workspaces",requireAuth, workSpaceRouter)
 
 app.get("/",(req,res)=>{
     res.json({
-        Name:"Arun",
+        Name:"Karthik",
     });
 });
 

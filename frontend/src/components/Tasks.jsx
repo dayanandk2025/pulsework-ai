@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router";
 import TaskForm from "./TaskForm";
 
 const API_URL = "/api/tasks";
-const statusFilters = ["All", "To do", "In progress", "Done"];
+const statusFilters = ["All", "Open", "Active", "Completed"];
 
 const Tasks = () => {
   const [searchParams] = useSearchParams();
@@ -23,7 +23,7 @@ const Tasks = () => {
       .catch((requestError) =>
         setError(
           requestError.response?.data?.message ??
-            "Unable to load tasks. Check that the API server is running."
+            "Unable to load action items. Check that the API server is running."
         )
       )
       .finally(() => setLoading(false));
@@ -56,7 +56,7 @@ const Tasks = () => {
       setError(
         requestError.response?.data?.message ??
           requestError.response?.data?.error ??
-          "Unable to save the task."
+          "Unable to save the action item."
       );
     }
   };
@@ -69,7 +69,7 @@ const Tasks = () => {
       setTasks((items) => items.filter((item) => item._id !== task._id));
     } catch (requestError) {
       setError(
-        requestError.response?.data?.message ?? "Unable to delete the task."
+        requestError.response?.data?.message ?? "Unable to delete the action item."
       );
     }
   };
@@ -83,15 +83,15 @@ const Tasks = () => {
   );
 
   const statusClass = {
-    "To do": "bg-[#5d6970]",
-    "In progress": "bg-[#315477]",
-    Done: "bg-[#2f865c]",
+    Open: "bg-[#6b8f71]",
+    Active: "bg-[#15803d]",
+    Completed: "bg-[#14532d]",
   };
 
   return (
     <main className="mx-auto max-w-6xl px-8 py-8 max-sm:px-4">
       <div className="mb-6 flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold text-[#203b5e]">Tasks</h1>
+        <h1 className="text-2xl font-semibold text-[#14532d]">Action Items</h1>
         {!isFormOpen && (
           <button
             type="button"
@@ -99,9 +99,9 @@ const Tasks = () => {
               setEditingTask(null);
               setIsFormOpen(true);
             }}
-            className="rounded-lg bg-[#203b5e] px-8 py-4 text-sm font-bold text-white hover:bg-[#182f4d]"
+            className="rounded-lg bg-[#14532d] px-8 py-4 text-sm font-bold text-white hover:bg-[#0f3f22]"
           >
-            + New Task
+            + New Item
           </button>
         )}
       </div>
@@ -123,14 +123,14 @@ const Tasks = () => {
 
       {!isFormOpen && (
         <>
-          <div className="mb-8 flex flex-wrap gap-3" aria-label="Filter tasks by status">
+          <div className="mb-8 flex flex-wrap gap-3" aria-label="Filter action items by status">
             {statusFilters.map((status) => (
               <button
                 key={status}
                 type="button"
                 aria-pressed={statusFilter === status}
                 onClick={() => setStatusFilter(status)}
-                className={`min-w-[122px] rounded-full border border-[#929db0] px-5 py-2 text-sm ${statusFilter === status ? "bg-[#dce5f0] text-[#243b59]" : "bg-[#f0f3f8] text-[#243b59]"}`}
+                className={`min-w-[122px] rounded-full border border-[#86b89a] px-5 py-2 text-sm ${statusFilter === status ? "bg-[#dcfce7] text-[#14532d]" : "bg-[#f0fdf4] text-[#166534]"}`}
               >
                 {status}
               </button>
@@ -138,30 +138,30 @@ const Tasks = () => {
           </div>
 
           {loading ? (
-            <p className="text-sm text-[#65758b]">Loading tasks...</p>
+            <p className="text-sm text-[#4a6b56]">Loading action items...</p>
           ) : filteredTasks.length ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {filteredTasks.map((task) => (
                 <article
                   key={task._id}
-                  className="flex min-h-[158px] flex-col rounded-[10px] border-2 border-[#929db0] bg-white p-4"
+                  className="flex min-h-[158px] flex-col rounded-[10px] border-2 border-[#86b89a] bg-white p-4"
                 >
                   <Link to={`/tasks/${task._id}`} className="group flex flex-1 flex-col">
-                    <h2 className="mb-3 text-base font-semibold text-[#242424] group-hover:underline">
+                    <h2 className="mb-3 text-base font-semibold text-[#14532d] group-hover:underline">
                       {task.title}
                     </h2>
                     <span
-                      className={`mb-3 w-fit rounded-xl px-4 py-1.5 text-xs font-semibold text-white ${statusClass[task.status] ?? "bg-[#5d6970]"}`}
+                      className={`mb-3 w-fit rounded-xl px-4 py-1.5 text-xs font-semibold text-white ${statusClass[task.status] ?? "bg-[#6b8f71]"}`}
                     >
                       {task.status}
                     </span>
                     {task.description && (
-                      <p className="mb-3 line-clamp-2 text-sm text-[#65758b]">
+                      <p className="mb-3 line-clamp-2 text-sm text-[#4a6b56]">
                         {task.description}
                       </p>
                     )}
-                    <p className="mt-auto text-sm text-[#8290a5]">
-                      Owner: {task.owner || "Unassigned"}
+                    <p className="mt-auto text-sm text-[#5c7d68]">
+                      Assignee: {task.owner || "Unassigned"}
                     </p>
                   </Link>
 
@@ -173,7 +173,7 @@ const Tasks = () => {
                           setEditingTask(task);
                           setIsFormOpen(true);
                         }}
-                        className="rounded-md border border-[#929db0] px-2.5 py-1 text-xs text-[#315477]"
+                        className="rounded-md border border-[#86b89a] px-2.5 py-1 text-xs text-[#166534] hover:bg-[#f0fdf4]"
                       >
                         Edit
                       </button>
@@ -191,8 +191,8 @@ const Tasks = () => {
             </div>
           ) : (
             !error && (
-              <p className="text-sm text-[#65758b]">
-                {tasks.length ? "No tasks match these filters." : "No tasks yet."}
+              <p className="text-sm text-[#4a6b56]">
+                {tasks.length ? "No action items match these filters." : "No action items yet."}
               </p>
             )
           )}

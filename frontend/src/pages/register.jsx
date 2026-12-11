@@ -42,26 +42,26 @@ const Register = () => {
   };
 
   return (
-    <main className="grid min-h-dvh place-items-center bg-white px-4 py-6 text-[#242424]">
+    <main className="grid min-h-dvh place-items-center bg-[#f4fbf6] px-4 py-6 text-[#242424]">
       <section
-        className="w-full max-w-[424px] rounded-[14px] border-2 border-[#929db0] bg-white px-8 pt-9 pb-[18px]"
+        className="w-full max-w-[424px] rounded-[14px] border-2 border-[#86b89a] bg-white px-8 pt-9 pb-[18px]"
         aria-labelledby="register-title"
       >
         <h1
           id="register-title"
-          className="mb-8 text-center text-[23px] font-bold text-[#203b5e]"
+          className="mb-8 text-center text-[23px] font-bold text-[#14532d]"
         >
-          Pulseworks
+          TaskNest
         </h1>
 
         <form className="flex flex-col gap-5" onSubmit={handleSubmit(onSubmit)} noValidate>
           <label className="flex flex-col gap-1 text-sm">
-            Name
+            Full name
             <input
-              placeholder="Your name"
+              placeholder="Meera Nair"
               autoComplete="name"
               {...register("name")}
-              className="h-11 rounded-md border-2 border-[#929db0] px-3"
+              className="h-11 rounded-md border-2 border-[#86b89a] px-3 focus:outline-none focus:ring-2 focus:ring-[#15803d]"
             />
             {errors.name && (
               <span role="alert" className="text-[13px] text-[#b42318]">
@@ -74,10 +74,10 @@ const Register = () => {
             Email
             <input
               type="email"
-              placeholder="name@college.edu"
+              placeholder="alex@tasknest.io"
               autoComplete="email"
               {...register("email")}
-              className="h-11 rounded-md border-2 border-[#929db0] px-3"
+              className="h-11 rounded-md border-2 border-[#86b89a] px-3 focus:outline-none focus:ring-2 focus:ring-[#15803d]"
             />
             {errors.email && (
               <span role="alert" className="text-[13px] text-[#b42318]">
@@ -93,7 +93,7 @@ const Register = () => {
               placeholder="**********"
               autoComplete="new-password"
               {...register("password")}
-              className="h-11 rounded-md border-2 border-[#929db0] px-3"
+              className="h-11 rounded-md border-2 border-[#86b89a] px-3 focus:outline-none focus:ring-2 focus:ring-[#15803d]"
             />
             {errors.password && (
               <span role="alert" className="text-[13px] text-[#b42318]">
@@ -105,9 +105,9 @@ const Register = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="min-h-[52px] rounded-lg bg-[#203b5e] font-bold text-white hover:bg-[#182f4d]"
+            className="min-h-[52px] rounded-lg bg-[#14532d] font-bold text-white hover:bg-[#0f3f22]"
           >
-            Create workspace
+            Create account
           </button>
 
           {errors.root && (
@@ -117,8 +117,8 @@ const Register = () => {
           )}
         </form>
 
-        <p className="mt-7 text-center text-sm text-[#315477]">
-          Already have a workspace? <Link to="/login" className="hover:underline">Log in</Link>
+        <p className="mt-7 text-center text-sm text-[#166534]">
+          Already have an account? <Link to="/login" className="hover:underline">Log in</Link>
         </p>
       </section>
     </main>

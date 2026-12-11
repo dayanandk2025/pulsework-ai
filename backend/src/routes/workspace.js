@@ -58,7 +58,7 @@ router.post("/", async (req, res) => {
             role: "owner"
         });
         res.status(201).json({
-            message: "Workspace created successfully",
+            message: "Project created successfully",
             workspace
         });
     } catch (error) {
@@ -76,9 +76,9 @@ router.post("/:workspaceId/tasks", async (req, res) => {
             return res.status(400).json({ message: "Invalid workspace ID" });
         }
         const membership = await getMembership(req.params.workspaceId, req.user.userId);
-        if (!membership) return res.status(403).json({ message: "You are not a member of this workspace" });
+        if (!membership) return res.status(403).json({ message: "You are not a member of this project" });
 
-        const { title, description = "", status = "To do", owner = req.user.userId } = req.body;
+        const { title, description = "", status = "Open", owner = req.user.userId } = req.body;
         const task = await Task.create({
             title,
             description,
@@ -153,7 +153,7 @@ router.post("/:workspaceId/users", async (req, res) => {
         });
 
         return res.status(201).json({
-            message: "User added to workspace successfully",
+            message: "Member added to project successfully",
             workspaceUser,
             user: {
                 id: user._id,

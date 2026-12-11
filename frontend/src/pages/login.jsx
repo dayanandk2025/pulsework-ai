@@ -46,11 +46,11 @@ const Login = () => {
       }
 
       // Store JWT authentication token
-      localStorage.setItem("pulseworksToken", data.token);
+      localStorage.setItem("tasknestToken", data.token);
 
       // Store logged-in user information
       localStorage.setItem(
-        "pulseworksUser",
+        "tasknestUser",
         JSON.stringify(data.user)
       );
       setSocketToken(data.token);
@@ -70,16 +70,16 @@ const Login = () => {
   };
 
   return (
-    <main className="grid min-h-dvh place-items-center bg-white px-4 py-6 text-[#242424]">
+    <main className="grid min-h-dvh place-items-center bg-[#f4fbf6] px-4 py-6 text-[#242424]">
       <section
-        className="w-full max-w-[424px] rounded-[14px] border-2 border-[#929db0] bg-white px-8 pt-9 pb-[18px]"
+        className="w-full max-w-[424px] rounded-[14px] border-2 border-[#86b89a] bg-white px-8 pt-9 pb-[18px]"
         aria-labelledby="login-title"
       >
         <h1
           id="login-title"
-          className="mb-8 text-center text-[23px] font-bold text-[#203b5e]"
+          className="mb-8 text-center text-[23px] font-bold text-[#14532d]"
         >
-          Pulseworks
+          TaskNest
         </h1>
 
         <form
@@ -93,10 +93,10 @@ const Login = () => {
 
             <input
               type="email"
-              placeholder="name@college.edu"
+              placeholder="alex@tasknest.io"
               autoComplete="email"
               {...register("email")}
-              className="h-11 rounded-md border-2 border-[#929db0] px-3 aria-invalid:border-[#b42318]"
+              className="h-11 rounded-md border-2 border-[#86b89a] px-3 focus:outline-none focus:ring-2 focus:ring-[#15803d] aria-invalid:border-[#b42318]"
               aria-invalid={Boolean(errors.email)}
             />
 
@@ -116,7 +116,7 @@ const Login = () => {
               placeholder="**********"
               autoComplete="current-password"
               {...register("password")}
-              className="h-11 rounded-md border-2 border-[#929db0] px-3 aria-invalid:border-[#b42318]"
+              className="h-11 rounded-md border-2 border-[#86b89a] px-3 focus:outline-none focus:ring-2 focus:ring-[#15803d] aria-invalid:border-[#b42318]"
               aria-invalid={Boolean(errors.password)}
             />
 
@@ -131,7 +131,7 @@ const Login = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="min-h-[52px] rounded-lg bg-[#203b5e] font-bold text-white hover:bg-[#182f4d] disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-[52px] rounded-lg bg-[#14532d] font-bold text-white hover:bg-[#0f3f22] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? "Logging in..." : "Log in"}
           </button>
@@ -144,13 +144,13 @@ const Login = () => {
           )}
         </form>
 
-        <p className="mt-7 text-center text-sm text-[#315477]">
+        <p className="mt-7 text-center text-sm text-[#166534]">
           New here?{" "}
           <Link
             to="/register"
             className="hover:underline"
           >
-            Create a workspace
+            Create an account
           </Link>
         </p>
       </section>

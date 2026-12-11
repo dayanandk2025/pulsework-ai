@@ -24,20 +24,20 @@ const Navbar = () => {
 
   const handleLogout = () => {
     socket.disconnect();
-    localStorage.removeItem("pulseworksToken");
-    localStorage.removeItem("pulseworksUser");
+    localStorage.removeItem("tasknestToken");
+    localStorage.removeItem("tasknestUser");
     navigate("/login", { replace: true });
   };
 
   return (
-    <header className="grid h-[84px] grid-cols-[minmax(0,1fr)_minmax(220px,400px)_minmax(0,1fr)] items-center border-b border-[#929db0] bg-[#edf1f7] px-6 max-sm:flex max-sm:h-auto max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:py-4">
+    <header className="grid h-[84px] grid-cols-[minmax(0,1fr)_minmax(220px,400px)_minmax(0,1fr)] items-center border-b border-[#86b89a] bg-[#f0fdf4] px-6 max-sm:flex max-sm:h-auto max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:py-4">
       <Link
         to="/"
-        aria-label="Pulseworks home"
-        className="flex items-center gap-2 justify-self-start text-[22px] font-bold text-[#203b5e] no-underline max-sm:text-xl"
+        aria-label="TaskNest home"
+        className="flex items-center gap-2 justify-self-start text-[22px] font-bold text-[#14532d] no-underline max-sm:text-xl"
       >
         <svg aria-hidden="true" viewBox="0 0 32 32" className="h-8 w-8" fill="none">
-          <rect x="3" y="3" width="26" height="26" rx="7" fill="#203b5e" />
+          <rect x="3" y="3" width="26" height="26" rx="7" fill="#14532d" />
           <path
             d="m9 16 4.2 4.2L23 10.5"
             stroke="white"
@@ -46,24 +46,24 @@ const Navbar = () => {
             strokeLinejoin="round"
           />
         </svg>
-        <span>Pulseworks</span>
+        <span>TaskNest</span>
       </Link>
 
       <label className="w-full">
-        <span className="sr-only">Search users or tasks</span>
+        <span className="sr-only">Search members or action items</span>
         <input
           type="search"
           value={searchValue}
           onChange={handleSearchChange}
-          placeholder="Search"
-          className="h-[50px] w-full rounded-md border-2 border-[#929db0] bg-white px-4 text-base text-zinc-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#203b5e]"
+          placeholder="Search members or items"
+          className="h-[50px] w-full rounded-md border-2 border-[#86b89a] bg-white px-4 text-base text-zinc-900 placeholder:text-[#6b8f71] focus:outline-none focus:ring-2 focus:ring-[#14532d]"
         />
       </label>
 
       <button
         type="button"
         onClick={handleLogout}
-        className="justify-self-end rounded-lg bg-[#203b5e] px-5 py-3 text-sm font-semibold text-white hover:bg-[#182f4d]"
+        className="justify-self-end rounded-lg bg-[#14532d] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0f3f22]"
       >
         Log out
       </button>

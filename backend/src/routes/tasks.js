@@ -16,7 +16,7 @@ const upload = multer({
 const uploadToCloudinary = (file) =>
   cloudinary.uploader.upload(
     `data:${file.mimetype};base64,${file.buffer.toString("base64")}`,
-    { folder: "pulseworks/tasks", resource_type: "auto" }
+    { folder: "tasknest/items", resource_type: "auto" }
   );
 // let tasks=[
 //     {
@@ -98,7 +98,7 @@ router.post("/:id/attachments", upload.array("attachments", 5), async (req, res)
 });
 
 router.post("/", async (req, res) => {
-  const { title, description = "", status = "To do", owner } = req.body;
+  const { title, description = "", status = "Open", owner } = req.body;
 
   try {
     const task = await Task.create({

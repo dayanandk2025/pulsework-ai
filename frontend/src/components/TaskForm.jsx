@@ -9,8 +9,8 @@ const taskSchema = z.object({
     .min(3, "Title must be 3-120 characters.")
     .max(120, "Title must be 3-120 characters."),
   description: z.string(),
-  status: z.enum(["To do", "In progress", "Done"]),
-  owner: z.string().trim().min(1, "Enter a task owner."),
+  status: z.enum(["Open", "Active", "Completed"]),
+  owner: z.string().trim().min(1, "Enter an assignee."),
 });
 
 const TaskForm = ({ task, onSubmit, onCancel }) => {
@@ -23,22 +23,22 @@ const TaskForm = ({ task, onSubmit, onCancel }) => {
     defaultValues: {
       title: task?.title ?? "",
       description: task?.description ?? "",
-      status: task?.status ?? "To do",
+      status: task?.status ?? "Open",
       owner: task?.owner ?? "",
     },
   });
 
   const inputClass =
-    "min-h-12 w-full rounded-md border-2 border-blue-700 bg-white px-[13px] py-[11px] text-black placeholder:text-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 aria-invalid:border-yellow-500";
+    "min-h-12 w-full rounded-md border-2 border-[#15803d] bg-white px-[13px] py-[11px] text-black placeholder:text-[#6b8f71] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14532d] aria-invalid:border-[#b42318]";
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="mx-auto mb-8 w-full max-w-[880px] rounded-2xl border-2 border-[#929db0] bg-white px-12 pt-10 pb-8 max-sm:px-5 max-sm:pt-7 max-sm:pb-[22px]"
+      className="mx-auto mb-8 w-full max-w-[880px] rounded-2xl border-2 border-[#86b89a] bg-white px-12 pt-10 pb-8 max-sm:px-5 max-sm:pt-7 max-sm:pb-[22px]"
       noValidate
     >
-      <h2 className="mb-[30px] text-2xl font-bold text-black">
-        {task ? "Edit Task" : "New Task"}
+      <h2 className="mb-[30px] text-2xl font-bold text-[#14532d]">
+        {task ? "Edit Action Item" : "New Action Item"}
       </h2>
 
       <div className="grid grid-cols-2 gap-5 max-sm:grid-cols-1">
@@ -48,7 +48,7 @@ const TaskForm = ({ task, onSubmit, onCancel }) => {
             {...register("title")}
             aria-invalid={Boolean(errors.title)}
             aria-describedby={errors.title ? "task-title-error" : undefined}
-            placeholder="Enter task title"
+            placeholder="Enter item title"
             className={inputClass}
           />
           {errors.title && (
@@ -71,19 +71,19 @@ const TaskForm = ({ task, onSubmit, onCancel }) => {
         <label className="flex min-w-0 flex-col gap-1.5 text-sm text-[#303030]">
           Status
           <select {...register("status")} className={inputClass}>
-            <option>To do</option>
-            <option>In progress</option>
-            <option>Done</option>
+            <option>Open</option>
+            <option>Active</option>
+            <option>Completed</option>
           </select>
         </label>
 
         <label className="flex min-w-0 flex-col gap-1.5 text-sm text-[#303030]">
-          Owner
+          Assignee
           <input
             {...register("owner")}
             aria-invalid={Boolean(errors.owner)}
             aria-describedby={errors.owner ? "task-owner-error" : undefined}
-            placeholder="Enter task owner"
+            placeholder="Enter assignee name"
             className={inputClass}
           />
           {errors.owner && (
@@ -98,16 +98,16 @@ const TaskForm = ({ task, onSubmit, onCancel }) => {
         <button
           type="button"
           onClick={onCancel}
-          className="min-h-[54px] rounded-[9px] px-8 text-[15px] font-bold text-black hover:bg-yellow-100"
+          className="min-h-[54px] rounded-[9px] px-8 text-[15px] font-bold text-[#14532d] hover:bg-[#dcfce7]"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="min-h-[54px] rounded-[9px] bg-black px-8 text-[15px] font-bold text-yellow-300 hover:bg-blue-900 disabled:opacity-65"
+          className="min-h-[54px] rounded-[9px] bg-[#14532d] px-8 text-[15px] font-bold text-white hover:bg-[#0f3f22] disabled:opacity-65"
         >
-          {isSubmitting ? "Saving..." : task ? "Save changes" : "Save task"}
+          {isSubmitting ? "Saving..." : task ? "Save changes" : "Save item"}
         </button>
       </div>
     </form>

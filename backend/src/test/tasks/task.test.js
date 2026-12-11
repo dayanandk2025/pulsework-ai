@@ -16,7 +16,7 @@ describe("Test task based API calls/paths",()=>{
         app.use(express.json());
         app.use("/api/tasks",requireAuth,taskRouter);
 
-        await mongoose.connect("mongodb://localhost:27017/PulseWorksAI");
+        await mongoose.connect("mongodb://localhost:27017/TaskNestAI");
         process.env.JWT_SECRET = process.env.JWT_SECRET || 'some-random-long-string';
 
         owner = "6b0cfe8b62c122e4e2b110b2";
@@ -37,10 +37,10 @@ describe("Test task based API calls/paths",()=>{
                         post("/api/tasks/").
                         set({"Authorization" : `Bearer ${token}`}).
                         send({
-                            "title" : "Task 1 from the test API",
+                            "title" : "Audit Sprint API endpoints",
                             "owner" :  owner
                         })
-        expect(response.body.title).toBe("Task 1 from the test API");
+        expect(response.body.title).toBe("Audit Sprint API endpoints");
         expect(response.body.userId).toBe(owner);
     })
 
@@ -61,7 +61,7 @@ describe("Test task based API calls/paths",()=>{
                         post("/api/tasks/").
                         set({"Authorization" : `Bearer ${token}`} ).
                         send({
-                            "title" : "Task to update",
+                            "title" : "Prepare release notes",
                             "owner" : owner
                         })
 
@@ -69,12 +69,12 @@ describe("Test task based API calls/paths",()=>{
                         put(`/api/tasks/${created.body._id}`).
                         set({"Authorization" : `Bearer ${token}`} ).
                         send({
-                            "title" : "Updated task title"
+                            "title" : "Publish Q4 release notes"
                         })
 
         expect(response.status).toBe(200);
         expect(response.body.message).toBe("Task updated successfully");
-        expect(response.body.task.title).toBe("Updated task title");
+        expect(response.body.task.title).toBe("Publish Q4 release notes");
     })
 
     test("Deletes an existing task",async()=>{
@@ -82,7 +82,7 @@ describe("Test task based API calls/paths",()=>{
                         post("/api/tasks/").
                         set({"Authorization" : `Bearer ${token}`} ).
                         send({
-                            "title" : "Task to delete",
+                            "title" : "Archive legacy webhook",
                             "owner" : owner
                         })
 

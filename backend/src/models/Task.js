@@ -26,8 +26,8 @@ const taskSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ["To do", "In progress", "Done"],
-    default: "To do",
+    enum: ["Open", "Active", "Completed"],
+    default: "Open",
   },
   description: {
     type: String,

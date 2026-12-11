@@ -12,7 +12,7 @@ import logger from "../config/logger.js";
 const router = Router();
 
 const DEFAULT_PROMPT =
-  "Summarize this task clearly. Include the objective, important details, and a short list of actionable next steps. Keep the response concise and easy to scan.";
+  "Summarize this action item clearly. Include the goal, key context, and concrete next steps in a brief bulleted list.";
 
 router.post("/analyse/:id", async (req, res) => {
   const userId = req.user.userId;
@@ -46,7 +46,7 @@ router.post("/analyse/:id", async (req, res) => {
   try {
     const description = task.description?.trim() || "No description was provided.";
     const requestedPrompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
-    const prompt = `${requestedPrompt || DEFAULT_PROMPT}\n\nTask title: ${task.title}\nTask status: ${task.status}\nOwner: ${task.owner}\nDescription: ${description}`;
+    const prompt = `${requestedPrompt || DEFAULT_PROMPT}\n\nItem title: ${task.title}\nStatus: ${task.status}\nAssignee: ${task.owner}\nDescription: ${description}`;
     const result = await analyzeContent(prompt);
     return res.json({ message: "Analysis completed", taskId, result });
   } catch (error) {

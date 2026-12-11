@@ -50,8 +50,9 @@ describe("users routes", () => {
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual(
       expect.arrayContaining([
-        expect.objectContaining({ id: 1, username: "Eliyas J" }),
-        expect.objectContaining({ id: 2, username: "Afzal" }),
+        expect.objectContaining({ id: 1, username: "Meera Nair" }),
+        expect.objectContaining({ id: 2, username: "Rohan Verma" }),
+        expect.objectContaining({ id: 3, username: "Divya Menon" }),
       ])
     );
   });
@@ -62,8 +63,8 @@ describe("users routes", () => {
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toMatchObject({
       id: 1,
-      username: "Eliyas J",
-      email: "eli@gmail.com",
+      username: "Meera Nair",
+      email: "meera.nair@tasknest.io",
     });
   });
 

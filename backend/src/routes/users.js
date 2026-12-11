@@ -5,19 +5,25 @@ const router = Router();
 let users = [
   {
     id: 1,
-    username: "Eliyas J",
-    email: "eli@gmail.com",
-    phonenumber: "6355554448",
+    username: "Meera Nair",
+    email: "meera.nair@tasknest.io",
+    phonenumber: "9840123456",
   },
   {
     id: 2,
-    username: "Afzal",
-    email: "afzii@gmail.com",
-    phonenumber: "6525555890",
+    username: "Rohan Verma",
+    email: "rohan.verma@tasknest.io",
+    phonenumber: "9876543210",
+  },
+  {
+    id: 3,
+    username: "Divya Menon",
+    email: "divya.menon@tasknest.io",
+    phonenumber: "9123456780",
   },
 ];
 
-let nextId = 3;
+let nextId = 4;
 
 router.get("/", (req, res) => {
   res.json(users);

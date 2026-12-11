@@ -21,7 +21,7 @@ const User = () => {
       .catch((requestError) =>
         setError(
           requestError.response?.data?.message ??
-            "Unable to load users. Check that the API server is running."
+            "Unable to load members. Check that the API server is running."
         )
       )
       .finally(() => setLoading(false));
@@ -53,7 +53,7 @@ const User = () => {
       closeForm();
     } catch (requestError) {
       setError(
-        requestError.response?.data?.message ?? "Unable to save the user."
+        requestError.response?.data?.message ?? "Unable to save the member."
       );
     }
   };
@@ -66,7 +66,7 @@ const User = () => {
       setUsers(data.users);
     } catch (requestError) {
       setError(
-        requestError.response?.data?.message ?? "Unable to delete the user."
+        requestError.response?.data?.message ?? "Unable to delete the member."
       );
     }
   };
@@ -80,7 +80,7 @@ const User = () => {
   return (
     <main className="mx-auto max-w-6xl px-8 py-8 max-sm:px-4">
       <div className="mb-6 flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold text-[#203b5e]">Users</h1>
+        <h1 className="text-2xl font-semibold text-[#14532d]">Members</h1>
 
         {!isFormOpen && (
           <button
@@ -89,9 +89,9 @@ const User = () => {
               setEditingUser(null);
               setIsFormOpen(true);
             }}
-            className="rounded-lg bg-[#203b5e] px-8 py-4 text-sm font-bold text-white"
+            className="rounded-lg bg-[#14532d] px-8 py-4 text-sm font-bold text-white hover:bg-[#0f3f22]"
           >
-            + New User
+            + New Member
           </button>
         )}
       </div>
@@ -113,21 +113,21 @@ const User = () => {
 
       {!isFormOpen && (
         loading ? (
-          <p className="text-sm text-zinc-600">Loading users...</p>
+          <p className="text-sm text-zinc-600">Loading members...</p>
         ) : filteredUsers.length ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {filteredUsers.map((user) => (
               <article
                 key={user.id}
-                className="flex min-h-[158px] flex-col rounded-[10px] border-2 border-[#929db0] bg-white p-4"
+                className="flex min-h-[158px] flex-col rounded-[10px] border-2 border-[#86b89a] bg-white p-4"
               >
-                <h2 className="mb-3 text-base font-semibold text-zinc-900">
+                <h2 className="mb-3 text-base font-semibold text-[#14532d]">
                   {user.username}
                 </h2>
-                <p className="mb-2 break-all text-sm text-[#65758b]">
+                <p className="mb-2 break-all text-sm text-[#4a6b56]">
                   {user.email}
                 </p>
-                <p className="mt-auto text-sm text-[#8290a5]">
+                <p className="mt-auto text-sm text-[#5c7d68]">
                   {user.phonenumber}
                 </p>
 
@@ -138,7 +138,7 @@ const User = () => {
                       setEditingUser(user);
                       setIsFormOpen(true);
                     }}
-                    className="rounded-md border border-[#929db0] px-2.5 py-1 text-xs text-[#315477]"
+                    className="rounded-md border border-[#86b89a] px-2.5 py-1 text-xs text-[#166534] hover:bg-[#f0fdf4]"
                   >
                     Edit
                   </button>
@@ -156,7 +156,7 @@ const User = () => {
         ) : (
           !error && (
             <p className="text-sm text-zinc-600">
-              {users.length ? "No users match your search." : "No users yet."}
+              {users.length ? "No members match your search." : "No members yet."}
             </p>
           )
         )

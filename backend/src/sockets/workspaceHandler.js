@@ -22,19 +22,19 @@ const workspaceHandler = (io) => {
 
     const joinRoom = async (socket, workspaceId) => {
         if (!mongoose.Types.ObjectId.isValid(workspaceId)) {
-            return { ok: false, message: "Invalid workspace ID." };
+            return { ok: false, message: "Invalid project ID." };
         }
 
         const isMember = await WorkspaceUserMapping.exists({
             workspaceId,
             userId: socket.user.userId,
         });
-        if (!isMember) return { ok: false, message: "Workspace access denied." };
+        if (!isMember) return { ok: false, message: "Project access denied." };
 
         const room = String(workspaceId);
         await socket.join(room);
         addSocket(room, socket);
-        return { ok: true, workspaceId: room, message: "Workspace joined." };
+        return { ok: true, workspaceId: room, message: "Project joined." };
     };
 
     const leaveRoom = async (socket, workspaceId) => {
@@ -47,7 +47,7 @@ const workspaceHandler = (io) => {
         const sockets = (workspaceUsers.get(room) ?? []).filter((item) => item.socketId !== socket.id);
         if (sockets.length) workspaceUsers.set(room, sockets);
         else workspaceUsers.delete(room);
-        return { ok: true, workspaceId: room, message: "Workspace left." };
+        return { ok: true, workspaceId: room, message: "Project left." };
     };
 
     const broadcastEvent = (workspaceId, eventType, metadata) => {

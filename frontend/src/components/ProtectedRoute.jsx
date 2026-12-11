@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router";
 
 const ProtectedRoute = () => {
         const location = useLocation();
-        const isAuthenticated = localStorage.getItem("pulseworksToken");
+        const isAuthenticated = localStorage.getItem("tasknestToken");
 
         if (!isAuthenticated) {
             return <Navigate to="/login" replace state={{ from: location }} />;
